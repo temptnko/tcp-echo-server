@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 
-PROGRAM=echo-server
+PROGRAM="echo-server"
 BIN_DIR="bin"
 
 CFLAGS="-Wall -Wextra"
