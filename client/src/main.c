@@ -25,19 +25,16 @@ int main(void) {
   while (1) {
     char buffer[BUFFER_SIZE] = {0};
     if (fgets(buffer, sizeof buffer, stdin) != NULL) {
-      if (sendto(client_fd, buffer, sizeof(buffer), 0, (struct sockaddr *)&addr,
-                 sizeof(addr)) <= 0) {
+      if (send(client_fd, buffer, sizeof(buffer), 0) <= 0) {
         close(client_fd);
-        perror("sendto");
+        perror("send");
         return 1;
       }
       ssize_t sent = 0;
-      socklen_t addr_len = sizeof(addr);
-      n = recvfrom(client_fd, buffer, sizeof(buffer), 0,
-                   (struct sockaddr *)&addr, &addr_len);
+      n = recv(client_fd, buffer, sizeof(buffer), 0);
       if (n < sent) {
         close(client_fd);
-        perror("recvfrom");
+        perror("recv");
         return 1;
       }
       printf("server: %s\n", buffer);

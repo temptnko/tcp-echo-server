@@ -12,14 +12,12 @@
 void client_handle(int client_fd, struct sockaddr_in *client_addr) {
   char client_ip[INET_ADDRSTRLEN] = {0};
   char buffer[BUFFER_SIZE] = {0};
-  socklen_t len = sizeof(*client_addr);
   ssize_t n;
   int client_port = ntohs(client_addr->sin_port);
 
   inet_ntop(AF_INET, &client_addr->sin_addr, client_ip, sizeof(client_ip));
   printf("[+] client joined IP: %s:%d\n", client_ip, client_port);
-  while ((n = recvfrom(client_fd, buffer, sizeof(buffer), 0,
-                       (struct sockaddr *)&client_addr, &len)) > 0) {
+  while ((n = recv(client_fd, buffer, sizeof(buffer), 0)) > 0) {
     ssize_t sent = 0;
     while (n > sent) {
       ssize_t s = send(client_fd, buffer, sizeof(buffer), 0);
